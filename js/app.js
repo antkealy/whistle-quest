@@ -15,6 +15,7 @@ import {
 } from './rewards.js';
 import { ForestGamesController } from './games.js';
 import { BookBuilderController } from './book-builder.js';
+import { CousinPartyController } from './party.js';
 
 const STORAGE_KEY = 'whistle_quest_progress_v1';
 
@@ -50,6 +51,7 @@ let bandTimers = [];
 let pitchListener = null;
 let gamesController = null;
 let bookBuilder = null;
+let partyController = null;
 let toastTimer = null;
 
 // ==================== DOM REFS ====================
@@ -62,6 +64,7 @@ const el = {
   micBanner: document.getElementById('mic-banner'),
   worldsContainer: document.getElementById('worlds-container'),
   gamesRoot: document.getElementById('games-root'),
+  partyRoot: document.getElementById('party-root'),
   bookRoot: document.getElementById('book-root'),
   stickersRoot: document.getElementById('stickers-root'),
   stickerToast: document.getElementById('sticker-toast'),
@@ -161,6 +164,7 @@ function setView(viewName) {
   stopPlayback();
   if (gamesController) gamesController.stopTimers();
   if (bookBuilder) bookBuilder.stopPreview();
+  if (partyController) partyController.stopTimers();
   state.view = viewName;
 
   document.querySelectorAll('.view-section').forEach((sec) => {
@@ -176,6 +180,8 @@ function setView(viewName) {
     renderStage();
   } else if (viewName === 'games') {
     if (gamesController) gamesController.render();
+  } else if (viewName === 'party') {
+    if (partyController) partyController.render();
   } else if (viewName === 'book') {
     if (bookBuilder) bookBuilder.render();
   } else if (viewName === 'explorer') {
@@ -987,6 +993,16 @@ function init() {
     }
   });
   bookBuilder.render();
+
+  // Initialize Cousin Party Mode (Google Meet / Video Call Games)
+  partyController = new CousinPartyController({
+    rootEl: el.partyRoot,
+    audio: whistleAudio,
+    getAllSongs: () => getAllQuests(),
+    onCheerAnimals: () => celebrateAllAnimals(),
+    onConfetti: () => launchConfetti()
+  });
+  partyController.render();
 
   // Initialize Mystical Forest background & all 5 clickable animals!
   initMysticalForest(

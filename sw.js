@@ -1,5 +1,5 @@
 // Whistle Quest Offline Service Worker (GitHub Pages & iPad Safari compatible)
-const CACHE_NAME = 'whistle-quest-offline-v1';
+const CACHE_NAME = 'whistle-quest-offline-v2';
 
 const APP_ASSETS = [
   './',
@@ -18,6 +18,7 @@ const APP_ASSETS = [
   './js/forest.js',
   './js/rewards.js',
   './js/games.js',
+  './js/party.js',
   './js/book-builder.js',
   './js/app.js'
 ];

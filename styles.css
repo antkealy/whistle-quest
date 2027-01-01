@@ -177,9 +177,9 @@ h1, h2, h3, h4, .brand-icon, .nav-btn, .btn, .target-note-pill {
   border: none;
   background: transparent;
   color: #e2f5e9;
-  padding: 7px 11px;
-  border-radius: 11px;
-  font-size: 0.9rem;
+  padding: 6px 9px;
+  border-radius: 10px;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -1516,6 +1516,298 @@ h1, h2, h3, h4, .brand-icon, .nav-btn, .btn, .target-note-pill {
 .sticker-card.is-unlocked .sticker-status {
   background: var(--gold);
   color: #362500;
+}
+
+/* ==================== COUSIN PARTY MODE ==================== */
+.party-setup-card {
+  margin-bottom: 14px;
+  padding: 16px 18px;
+}
+
+.party-setup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.party-setup-head h2 {
+  margin: 0 0 4px;
+  color: var(--forest-deep);
+}
+
+.party-setup-head p {
+  margin: 0;
+}
+
+.party-players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.party-player-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f4faf6;
+  border: 2px solid #d2e6d9;
+  border-radius: 16px;
+  padding: 10px 12px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.party-player-card.is-turn {
+  background: linear-gradient(135deg, #fffdf5 0%, #fff4c8 100%);
+  border-color: var(--gold);
+  box-shadow: 0 8px 18px rgba(245, 183, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+.party-avatar-btn {
+  border: 2px solid #d2e6d9;
+  background: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.7rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.party-avatar-btn:hover {
+  transform: scale(1.1);
+}
+
+.party-player-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.party-name-input {
+  width: 100%;
+  border: 1.5px solid transparent;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 9px;
+  padding: 4px 8px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+}
+
+.party-name-input:focus {
+  outline: none;
+  border-color: var(--clover);
+  background: #fff;
+}
+
+.party-player-stars {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #6b4e00;
+  margin-top: 3px;
+  padding-left: 4px;
+}
+
+.party-game-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.cheer-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.party-arena {
+  padding: 18px 20px;
+}
+
+.party-turn-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #eefaf1 0%, #fff7db 100%);
+  border: 2px solid #f0d06b;
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.party-turn-avatar {
+  font-size: 2.8rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.party-turn-banner > div {
+  flex: 1 1 260px;
+}
+
+.party-turn-banner h2 {
+  margin: 0 0 3px;
+  color: var(--forest-deep);
+  font-size: 1.48rem;
+}
+
+.party-turn-banner p {
+  margin: 0;
+  font-weight: 700;
+  color: #3a5746;
+}
+
+.party-turn-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.party-subcontrols {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.party-select {
+  border: 2px solid #c6e2cf;
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--forest-deep);
+  background: #fffdf7;
+  cursor: pointer;
+}
+
+.party-relay-stage {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.party-whistle-mini {
+  background: #f4faf6;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.party-echo-cards-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px;
+  background: var(--parchment);
+  border: 2px solid #e7dec8;
+  border-radius: 18px;
+}
+
+.party-echo-card {
+  border: none;
+  width: 96px;
+  height: 104px;
+  border-radius: 20px;
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.16);
+  transition: transform 0.12s ease;
+}
+
+.party-echo-card:hover {
+  transform: translateY(-3px);
+}
+
+.party-echo-card span {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.party-echo-card small {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  opacity: 0.95;
+}
+
+.party-echo-card.is-hidden-card {
+  background: #e6f2ea;
+  border: 3px dashed #9fc5ad;
+  color: var(--forest-mid);
+  box-shadow: none;
+  cursor: default;
+}
+
+.spinner-card {
+  background: linear-gradient(135deg, #fffdf7 0%, #f1fbf4 100%);
+  border: 3px solid #f0cc66;
+  border-radius: 22px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.spinner-card.is-spinning {
+  transform: scale(0.97) rotate(-1deg);
+  border-color: var(--clover);
+}
+
+.spinner-big-icon {
+  font-size: 3.4rem;
+  margin-bottom: 6px;
+}
+
+.spinner-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+  color: var(--forest-deep);
+}
+
+.spinner-card p {
+  margin: 0 0 12px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #345241;
+}
+
+.spinner-notes-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
 }
 
 /* ==================== PHASE 3: BOOK COMPANION BUILDER ==================== */
